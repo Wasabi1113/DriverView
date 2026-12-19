@@ -19,7 +19,7 @@ assert p["pid"] == 123 and p["data"] == ["C:\\data", "C:\\settings.json"], p
 calls = []
 assert selfremove.start(p, popen=lambda args, **kw: calls.append((args, kw))) == "powershell"
 args, kw = calls[0]
-assert args[0] == "powershell.exe" and "Hidden" in args
+assert os.path.basename(args[0].replace("\\", "/")).lower() == "powershell.exe" and "Hidden" in args
 assert kw["env"]["OSPREY_PID"] == "123" and kw["env"]["OSPREY_UNINS"].endswith("unins000.exe")
 assert kw["env"]["OSPREY_DATA"] == "C:\\data|C:\\settings.json"
 assert kw["creationflags"] & 0x08000000, "must not show a window"
