@@ -1,0 +1,12 @@
+Driver View, first time setup
+
+1. On github.com create a new PUBLIC repository named DriverView under Wasabi1113.
+   Leave README, .gitignore and license unticked.
+2. In GitHub Desktop: File, Clone repository, pick DriverView, local path C:\Github\DriverView.
+3. Copy everything from this folder into C:\Github\DriverView (include the hidden
+   .github and .gitignore). Commit, then Publish branch.
+4. On GitHub: Releases, Draft a new release, tag v1.0.0, Publish release.
+5. Wait for the green check under Actions. Driver-View-Setup.exe appears on the release.
+6. Only then push the new Aero Cloud files, so the launcher finds an installer.
+
+To try it first on Windows: python\python.exe run_driver_view.py
